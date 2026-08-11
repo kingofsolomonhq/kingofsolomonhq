@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+/* ═══════════════════════════════════════════════════════════════
+   SOLOMANCER — DESIGN TOKENS
+
+   SATU-SATUNYA FILE UNTUK GANTI TAMPILAN.
+
+   Arah v2 (mengikuti referensi NEXORA / marketplace NFT):
+   dasar navy gelap — BUKAN hitam pekat — dengan aksen violet,
+   sudut membulat, dan permukaan kartu yang sedikit lebih terang
+   dari latar supaya halaman terasa padat, bukan kosong.
+   ═══════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ---- PERMUKAAN ---------------------------------------------- */
+  --color-void: #08080f;        /* latar paling dalam */
+  --color-abyss: #0b0b16;       /* latar section */
+  --color-surface: #15152b;     /* kartu / panel */
+  --color-raised: #1e1e3d;      /* kartu menonjol / hover */
+  --color-hairline: #2c2c52;    /* garis pembatas 1px */
+
+  /* ---- VIOLET (aksen utama) ----------------------------------- */
+  --color-iris-deep: #4c1d95;
+  --color-iris: #8b5cf6;        /* aksen utama */
+  --color-iris-bright: #b49cff;
+  --color-iris-glow: #c4b5fd;
+
+  /* ---- MAGENTA (aksen kedua, untuk gradasi) ------------------- */
+  --color-fuchsia-mid: #c026d3;
+  --color-fuchsia-bright: #e879f9;
+
+  /* ---- STATUS ------------------------------------------------- */
+  --color-verdict-pass: #34d399;   /* agent setuju */
+  --color-verdict-fail: #fb7185;   /* agent menolak */
+  --color-verdict-wait: #94a3b8;   /* belum memutuskan */
+
+  /* ---- TEKS --------------------------------------------------- */
+  --color-parchment: #f1f0f7;   /* teks utama */
+  --color-muted: #a5a3bd;       /* teks sekunder */
+  --color-faint: #6b6889;       /* teks paling redup */
+
+  /* ---- HURUF -------------------------------------------------- */
+  /* File font di-vendor lokal di src/styles/fonts.css — tanpa CDN. */
+  --font-display: "Geist", "Helvetica Neue", system-ui, sans-serif;
+  --font-body: "Geist", "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* ---- GERAK -------------------------------------------------- */
+  --ease-ritual: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 240ms;
+  --dur-base: 520ms;
+
+  /* ---- RADIUS & BAYANGAN -------------------------------------- */
+  /* Referensi memakai sudut membulat di mana-mana — kebalikan dari
+     versi sebelumnya yang sengaja tajam. */
+  --radius-card: 16px;
+  --radius-chip: 999px;
+  --shadow-iris: 0 18px 50px -18px color-mix(in oklab, var(--color-iris) 55%, transparent);
+}
+
+/* ---- DASAR ----------------------------------------------------- */
+html {
+  background: var(--color-void);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  /* Gradasi vertikal ala UINFT — navy pekat di atas, MENERANG ke
+     biru-lavender di bawah, plus semburat magenta/cyan yang nempel di
+     posisi halaman (ikut scroll, bukan fixed). Ini resep persis
+     referensi: warna berubah dan hidup sepanjang scroll. */
+  background:
+    radial-gradient(60rem 42rem at 12% 16%, rgba(192, 38, 211, 0.15), transparent 62%),
+    radial-gradient(52rem 36rem at 88% 48%, rgba(34, 211, 238, 0.11), transparent 60%),
+    radial-gradient(70rem 46rem at 45% 82%, rgba(232, 121, 249, 0.14), transparent 65%),
+    linear-gradient(
+      180deg,
+      #0b0b1e 0%,
+      #12113a 22%,
+      #1c1850 42%,
+      #2b2470 62%,
+      #3d3c96 80%,
+      #5560b8 100%
+    );
+  color: var(--color-parchment);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---- UTILITAS BERSAMA ------------------------------------------ */
+
+/* Kartu KACA sungguhan — semi-transparan + blur, seperti referensi.
+   Di atas latar gradasi, kartu ini ikut berubah warna per posisi
+   halaman; itu efek "hidup"-nya. */
+.card {
+  background: color-mix(in srgb, #ffffff 5%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in srgb, #ffffff 10%, transparent);
+  border-radius: var(--radius-card);
+  transition: border-color var(--dur-base) var(--ease-ritual),
+              background-color var(--dur-base) var(--ease-ritual),
+              transform var(--dur-fast) var(--ease-ritual);
+}
+.card:hover {
+  border-color: color-mix(in oklab, var(--color-iris) 55%, transparent);
+  background: color-mix(in srgb, #ffffff 8%, transparent);
+  transform: translateY(-2px);
+}
+
+/* Panel section besar membulat berisi gradasi — pembungkus ala UINFT
+   ("HOW WE WORK", bar kategori, newsletter). */
+.panel {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-iris) 14%, transparent) 0%,
+    color-mix(in srgb, #ffffff 4%, transparent) 50%,
+    color-mix(in srgb, var(--color-fuchsia-mid) 10%, transparent) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in srgb, #ffffff 11%, transparent);
+  border-radius: 24px;
+}
+
+/* Tombol utama bergradasi violet. */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-iris) 0%, var(--color-fuchsia-mid) 100%);
+  border-radius: var(--radius-chip);
+  color: #fff;
+  transition: box-shadow var(--dur-base) var(--ease-ritual), transform var(--dur-fast);
+}
+.btn-primary:hover {
+  box-shadow: var(--shadow-iris);
+  transform: translateY(-1px);
+}
+
+/* Tombol sekunder tembus pandang. */
+.btn-ghost {
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-chip);
+  transition: border-color var(--dur-base), color var(--dur-base);
+}
+.btn-ghost:hover {
+  border-color: color-mix(in oklab, var(--color-iris) 55%, transparent);
+  color: var(--color-iris-bright);
+}
+
+/* Teks bergradasi untuk satu kata penting di judul. */
+.text-gradient {
+  background: linear-gradient(120deg, var(--color-iris-bright), var(--color-fuchsia-bright));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
